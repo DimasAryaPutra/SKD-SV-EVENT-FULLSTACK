@@ -54,8 +54,13 @@ function konfirmasiLogout() {
 
       <!-- Info Akun & Tombol Logout Kanan -->
       <div class="d-flex align-items-center gap-3">
-        <RouterLink to="/pengaturanakun" class="d-flex align-items-center gap-2 text-decoration-none" title="Pengaturan Akun">
-          <span class="badge rounded-circle bg-navy text-white p-2 fw-bold">
+        <component
+          :is="props.role === 'panitia' ? 'div' : 'RouterLink'"
+          :to="props.role === 'panitia' ? undefined : '/pengaturanakun'"
+          class="d-flex align-items-center gap-2 text-decoration-none"
+          :title="props.role === 'panitia' ? undefined : 'Pengaturan Akun'"
+        >
+          <span class="avatar-inisial rounded-circle bg-navy text-white fw-bold d-inline-flex align-items-center justify-content-center flex-shrink-0">
             {{ inisial }}
           </span>
           <div class="text-start d-none d-sm-block">
@@ -64,7 +69,7 @@ function konfirmasiLogout() {
             </div>
             <small class="text-muted">{{ props.user?.email || 'Sekolah Vokasi UNS' }}</small>
           </div>
-        </RouterLink>
+        </component>
 
         <button
           type="button"
@@ -117,5 +122,11 @@ function konfirmasiLogout() {
 }
 .text-navy {
   color: #00236F;
+}
+.avatar-inisial {
+  width: 36px;
+  height: 36px;
+  font-size: 0.8rem;
+  line-height: 1;
 }
 </style>
