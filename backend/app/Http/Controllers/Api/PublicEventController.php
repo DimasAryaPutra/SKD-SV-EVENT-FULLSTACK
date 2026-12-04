@@ -25,9 +25,16 @@ class PublicEventController extends Controller
             ->withMin('sessions', 'start_at')
             ->withMax('sessions', 'end_at')
             ->when($request->query('q'), function ($query, $q) {
-                $query->where(fn ($w) => $w->where('name', 'like', "%{$q}%")->orWhere('venue', 'like', "%{$q}%"));
+                $term = '%' . mb_strtolower(trim($q), 'UTF-8') . '%';
+                $query->where(fn ($w) => $w
+                    ->whereRaw('LOWER(name) LIKE ?', [$term])
+                    ->orWhereRaw('LOWER(venue) LIKE ?', [$term])
+                );
             })
-            ->when($request->query('organizer'), fn ($query, $v) => $query->where('organizer_name', 'like', "%{$v}%"))
+            ->when($request->query('organizer'), function ($query, $v) {
+                $term = '%' . mb_strtolower(trim($v), 'UTF-8') . '%';
+                $query->whereRaw('LOWER(organizer_name) LIKE ?', [$term]);
+            })
             ->when($request->query('target_peserta'), fn ($query, $v) => $query->where('target_peserta', $v))
             ->when($request->query('status'), fn ($query, $v) => $query->where('status', $v))
             ->when($request->query('date'), function ($query, $date) {
