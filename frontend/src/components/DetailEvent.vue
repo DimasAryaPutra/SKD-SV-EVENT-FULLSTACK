@@ -74,6 +74,20 @@ async function simpanPendaftaran() {
   await muatDetailEvent()
 }
 
+function hitungPersenKuota(tersisa, total) {
+  if (!total) return 0
+  const terisi = Math.max(0, total - tersisa)
+  return Math.min(100, Math.round((terisi / total) * 100))
+}
+
+function warnaKuota(tersisa, total) {
+  if (tersisa <= 0) return 'bg-danger'
+  const persenTerisi = hitungPersenKuota(tersisa, total)
+  if (persenTerisi >= 80) return 'bg-danger'
+  if (persenTerisi >= 50) return 'bg-warning'
+  return 'bg-success'
+}
+
 const deskripsiParagraf = computed(() => {
   const raw = event.value?.description || ''
   if (!raw.trim()) return ['Belum ada deskripsi tambahan dari penyelenggara.']
@@ -238,7 +252,11 @@ watch(() => route.params.id, muatDetailEvent)
                                             </span>
                                         </div>
                                         <div class="progress rounded-pill">
-                                            <div class="progress-bar rounded-pill" :class="sesi.quota_remaining > 0 ? 'bg-success' : 'bg-secondary'" :style="{ width: (sesi.quota_total ? ((sesi.quota_total - sesi.quota_remaining) / sesi.quota_total * 100) : 0) + '%' }"></div>
+                                            <div
+                                                class="progress-bar rounded-pill"
+                                                :class="warnaKuota(sesi.quota_remaining, sesi.quota_total)"
+                                                :style="{ width: hitungPersenKuota(sesi.quota_remaining, sesi.quota_total) + '%' }"
+                                            ></div>
                                         </div>
                                     </div>
                                 </div>
@@ -403,5 +421,10 @@ watch(() => route.params.id, muatDetailEvent)
 .badge-umum {
     background-color: #FFDDB8;
     color: #653E00;
+}
+.progress {
+    height: 8px;
+    background-color: #CBD5E1;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
 }
 </style>
