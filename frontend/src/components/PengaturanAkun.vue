@@ -37,12 +37,18 @@ async function muatDataProfil() {
 
 async function simpanProfil() {
   pesanError.value = ''
+  const teleponBersih = noTelepon.value.trim()
+
   if (!namaLengkap.value.trim()) {
     pesanError.value = 'Nama lengkap tidak boleh kosong.'
     return
   }
-  if (authState.user?.role === 'peserta' && !noTelepon.value.trim()) {
+  if (authState.user?.role === 'peserta' && !teleponBersih) {
     pesanError.value = 'Nomor telepon tidak boleh kosong.'
+    return
+  }
+  if (teleponBersih && !/^[0-9]{9,15}$/.test(teleponBersih)) {
+    pesanError.value = 'Nomor telepon harus berupa 9–15 digit angka.'
     return
   }
 
@@ -50,7 +56,7 @@ async function simpanProfil() {
   try {
     await updateProfileAccount({
       name: namaLengkap.value.trim(),
-      phone: noTelepon.value.trim() || null,
+      phone: teleponBersih || null,
     })
     notifSukses.value = true
     setTimeout(() => (notifSukses.value = false), 3000)
@@ -144,7 +150,17 @@ onMounted(muatDataProfil)
                 <div class="mb-3">
                     <label for="inputTelepon" class="form-label fw-bold">No Telepon</label>
                     <div class="input-group">
-                        <input v-model="noTelepon" type="tel" class="form-control border-end-0" id="inputTelepon" placeholder="08xxxxxxxxxx">
+                        <input
+                            v-model="noTelepon"
+                            @input="noTelepon = $event.target.value.replace(/\D/g, '')"
+                            type="tel"
+                            inputmode="numeric"
+                            pattern="[0-9]*"
+                            maxlength="15"
+                            class="form-control border-end-0"
+                            id="inputTelepon"
+                            placeholder="08xxxxxxxxxx"
+                        >
                         <span class="input-group-text bg-white border-start-0 text-muted">
                             <i class="bi bi-phone"></i>
                         </span>
@@ -271,5 +287,9 @@ h2, .lupa {
 .input-terkunci {
     background-color: #F1F5F9 !important;
     cursor: not-allowed;
+}
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
 }
 </style>
