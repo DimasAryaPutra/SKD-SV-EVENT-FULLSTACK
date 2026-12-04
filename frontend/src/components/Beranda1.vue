@@ -86,14 +86,16 @@ function kategoriBadges(targetPeserta) {
 
 function hitungPersenKuota(tersisa, total) {
   if (!total) return 0
-  return Math.round((tersisa / total) * 100)
+  const terisi = Math.max(0, total - tersisa)
+  return Math.min(100, Math.round((terisi / total) * 100))
 }
 
 function warnaKuota(tersisa, total) {
-  const persen = hitungPersenKuota(tersisa, total)
-  if (persen <= 20) return 'bg-danger'
-  if (persen >= 60) return 'bg-success'
-  return 'bg-warning'
+  if (tersisa <= 0) return 'bg-danger'
+  const persenTerisi = hitungPersenKuota(tersisa, total)
+  if (persenTerisi >= 80) return 'bg-danger'
+  if (persenTerisi >= 50) return 'bg-warning'
+  return 'bg-success'
 }
 
 const agendaMendatang = computed(() =>
@@ -167,9 +169,22 @@ onMounted(() => {
                 <div class="col-lg-4">
                     <p class="mb-2">Program Studi / Penyelenggara</p>
                     <div class="position-relative">
-                        <input v-model="prodiTerpilih" @focus="fokusProdi = true" @blur="fokusProdi = false" class="form-control kotak-select border-0" placeholder="Semua Program Studi" />
+                        <input
+                            v-model="prodiTerpilih"
+                            @focus="fokusProdi = true"
+                            @blur="fokusProdi = false"
+                            class="form-control kotak-select border-0 pe-4"
+                            placeholder="Semua Program Studi"
+                        />
+                        <i class="bi bi-chevron-down position-absolute top-50 end-0 translate-middle-y me-3 text-muted small pe-none"></i>
                         <ul v-if="fokusProdi && listProdiTersaring.length" @mousedown.prevent class="list-group daftar-pilihan shadow-sm mt-1">
-                            <li v-for="prodi in listProdiTersaring" :key="prodi" @click="prodiTerpilih = prodi; fokusProdi = false" class="list-group-item list-group-item-action small">
+                            <li
+                                v-for="prodi in listProdiTersaring"
+                                :key="prodi"
+                                @click="prodiTerpilih = prodi; fokusProdi = false"
+                                class="list-group-item list-group-item-action small"
+                                style="cursor: pointer;"
+                            >
                                 {{ prodi }}
                             </li>
                         </ul>
@@ -179,9 +194,22 @@ onMounted(() => {
                 <div class="col-lg-4">
                     <p class="mb-2">Kategori Peserta</p>
                     <div class="position-relative">
-                        <input v-model="kategoriTerpilih" @focus="fokusKategori = true" @blur="fokusKategori = false" class="form-control kotak-select border-0" placeholder="Semua Kategori" />
+                        <input
+                            v-model="kategoriTerpilih"
+                            @focus="fokusKategori = true"
+                            @blur="fokusKategori = false"
+                            class="form-control kotak-select border-0 pe-4"
+                            placeholder="Semua Kategori"
+                        />
+                        <i class="bi bi-chevron-down position-absolute top-50 end-0 translate-middle-y me-3 text-muted small pe-none"></i>
                         <ul v-if="fokusKategori && listKategoriTersaring.length" @mousedown.prevent class="list-group daftar-pilihan shadow-sm mt-1">
-                            <li v-for="kat in listKategoriTersaring" :key="kat" @click="kategoriTerpilih = kat; fokusKategori = false" class="list-group-item list-group-item-action small">
+                            <li
+                                v-for="kat in listKategoriTersaring"
+                                :key="kat"
+                                @click="kategoriTerpilih = kat; fokusKategori = false"
+                                class="list-group-item list-group-item-action small"
+                                style="cursor: pointer;"
+                            >
                                 {{ kat }}
                             </li>
                         </ul>
@@ -432,6 +460,10 @@ onMounted(() => {
     .kotak-select {
         background-color: #EEF3FC;
         min-height: 42px;
+        cursor: pointer;
+    }
+    .kotak-select:focus {
+        cursor: text;
     }
     .daftar-pilihan {
         position: absolute;
@@ -439,5 +471,10 @@ onMounted(() => {
         max-height: 200px;
         overflow-y: auto;
         z-index: 20;
+    }
+    .progress {
+    height: 10px;
+    background-color: #CBD5E1; /* Abu-abu lebih gelap agar kontras di atas #E5EEFF */
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
     }
 </style>
