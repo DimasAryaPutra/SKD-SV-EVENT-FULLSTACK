@@ -43,6 +43,7 @@ async function buatAkun() {
     !namaLengkap.value.trim() ||
     !email.value.trim() ||
     !noHp.value.trim() ||
+    noHp.value.trim().length < 9 ||
     errorFormatEmail.value ||
     errorKompleksitasSandi.value ||
     errorKonfirmasiSandi.value ||
@@ -73,6 +74,10 @@ async function buatAkun() {
 <template>
     <div class="bg-light py-5 min-vh-100">
         <div class="container">
+            <RouterLink to="/" class="btn btn-md d-inline-flex align-items-center gap-2 mb-4 rounded-3 fw-bold">
+                <i class="bi bi-arrow-left"></i>
+                <span>Kembali ke Beranda</span>
+            </RouterLink>
             <div class="row g-0 rounded-4 overflow-hidden shadow-sm">
                 <div class="col-lg-5 text-white p-4 p-lg-5">
                     <div class="d-flex align-items-center gap-3">
@@ -145,9 +150,23 @@ async function buatAkun() {
                             </div>
                             <div class="mb-3 w-100">
                                 <label for="daftarHp" class="form-label fw-bold">Nomor WhatsApp / Hp</label>
-                                <input type="tel" v-model="noHp" class="form-control" :class="{'is-invalid': pernahSubmit && !noHp.trim()}" id="daftarHp" placeholder="08xxxxxxxxxx">
+                                <input
+                                    type="tel"
+                                    inputmode="numeric"
+                                    pattern="[0-9]*"
+                                    maxlength="15"
+                                    v-model="noHp"
+                                    @input="noHp = $event.target.value.replace(/\D/g, '')"
+                                    :class="{'is-invalid': pernahSubmit && (!noHp.trim() || noHp.trim().length < 9)}"
+                                    class="form-control"
+                                    id="daftarHp"
+                                    placeholder="081234567890"
+                                />
                                 <small v-if="pernahSubmit && !noHp.trim()" class="text-danger d-block mt-1">
                                     <i class="bi bi-exclamation-circle me-1"></i>Nomor telepon wajib diisi
+                                </small>
+                                <small v-else-if="pernahSubmit && noHp.trim().length < 9" class="text-danger d-block mt-1">
+                                    <i class="bi bi-exclamation-circle me-1"></i>Nomor telepon minimal 9 digit angka
                                 </small>
                             </div>
                         </div>
@@ -192,7 +211,7 @@ async function buatAkun() {
                             <span class="text fw-bold">{{ sedangDaftar ? 'Mendaftarkan...' : 'Buat Akun Sekarang' }}</span>
                         </button>
                     </form>
-                    <div class="d-flex align-items-center justify-content-center flex-wrap">
+                    <div class="d-flex align-items-center justify-content-center flex-wrap fw-semibold">
                         <p class="mb-0">Sudah punya akun?</p>
                         <RouterLink to="/masuk" class="btn btn-link fw-bold">Masuk di sini</RouterLink>
                     </div>
