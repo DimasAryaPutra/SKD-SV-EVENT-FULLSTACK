@@ -75,6 +75,10 @@ async function masukAkun() {
             </div>
         </div>
         <div class="container">
+            <RouterLink to="/" class="btn btn-md d-inline-flex align-items-center gap-2 mb-4 rounded-3 fw-bold">
+                <i class="bi bi-arrow-left"></i>
+                <span>Kembali ke Beranda</span>
+            </RouterLink>
             <div class="row g-0 rounded-4 overflow-hidden shadow-sm">
                 <div class="col-lg-5 text-white p-4 p-lg-5">
                     <div class="d-flex align-items-center gap-3">
