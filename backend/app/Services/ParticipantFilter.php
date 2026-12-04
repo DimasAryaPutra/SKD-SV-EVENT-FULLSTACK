@@ -57,19 +57,14 @@ class ParticipantFilter
         }
 
         if (! empty($filters['q'])) {
-            $q = trim($filters['q']);
-            $query->where(function (Builder $w) use ($q) {
-                $w->where('users.name', 'like', "%{$q}%")
-                    ->orWhere('users.email', 'like', "%{$q}%")
-                    ->orWhere('users.phone', 'like', "%{$q}%")
-                    ->orWhere('registrations.nim', 'like', "%{$q}%");
+            $q = trim((string) $filters['q']);
+            $digits = ltrim($q, '#');
 
-                // Pencarian ID tiket (angka persis), contoh: 23 atau #23
-                $digits = ltrim($q, '#');
-                if ($digits !== '' && ctype_digit($digits)) {
-                    $w->orWhere('registrations.ticket_no', (int) $digits);
-                }
-            });
+            if ($digits !== '' && ctype_digit($digits)) {
+                $query->where('registrations.ticket_no', (int) $digits);
+            } else {
+                $query->whereRaw('1 = 0');
+            }
         }
 
         return $query->orderBy('registrations.ticket_no');
