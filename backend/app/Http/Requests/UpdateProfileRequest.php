@@ -15,7 +15,7 @@ class UpdateProfileRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:150'],
-            'phone' => ['required', 'string', 'max:20'],
+            'phone' => ['nullable', 'string', 'regex:/^[0-9]{9,15}$/'],
         ];
     }
 
@@ -24,6 +24,7 @@ class UpdateProfileRequest extends FormRequest
         return [
             'name.required' => 'Nama lengkap wajib diisi.',
             'phone.required' => 'Nomor telepon wajib diisi.',
+            'phone.regex' => 'Nomor telepon hanya boleh berisi angka (9–15 digit).',
         ];
     }
 }
