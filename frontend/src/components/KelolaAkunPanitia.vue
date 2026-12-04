@@ -12,6 +12,8 @@ const namaBaru = ref('')
 const emailBaru = ref('')
 const sandiBaru = ref('')
 const konfirmasiSandi = ref('')
+const lihatSandi = ref(false)
+const lihatKonfirmasi = ref(false)
 const tambahProses = ref(false)
 const errorTambah = ref('')
 
@@ -46,6 +48,8 @@ function bukaModalTambah() {
   emailBaru.value = ''
   sandiBaru.value = ''
   konfirmasiSandi.value = ''
+  lihatSandi.value = false
+  lihatKonfirmasi.value = false
   errorTambah.value = ''
   modalTambah.value = true
 }
@@ -54,6 +58,19 @@ async function simpanPanitia() {
   errorTambah.value = ''
   if (!namaBaru.value.trim() || !emailBaru.value.trim() || !sandiBaru.value || !konfirmasiSandi.value) {
     errorTambah.value = 'Semua kolom wajib diisi.'
+    return
+  }
+  if (
+    sandiBaru.value.length < 8 ||
+    !/[A-Z]/.test(sandiBaru.value) ||
+    !/[0-9]/.test(sandiBaru.value) ||
+    !/[^A-Za-z0-9]/.test(sandiBaru.value)
+  ) {
+    errorTambah.value = 'Kata sandi minimal 8 karakter dan mengandung huruf kapital, angka, serta simbol.'
+    return
+  }
+  if (sandiBaru.value !== konfirmasiSandi.value) {
+    errorTambah.value = 'Konfirmasi kata sandi baru belum cocok.'
     return
   }
 
@@ -170,7 +187,7 @@ onMounted(muatPanitia)
           </div>
           <form @submit.prevent="simpanPanitia">
             <div class="modal-body">
-              <div v-if="errorTambah" class="alert alert-danger small py-2">{{ errorTambah }}</div>
+              <div v-if="errorTambah" class="alert alert-danger small py-2 rounded-3">{{ errorTambah }}</div>
               <div class="mb-3">
                 <label class="form-label fw-bold">Nama Organisasi / Panitia *</label>
                 <input v-model="namaBaru" type="text" class="form-control" placeholder="Contoh: Panitia D4 STARTIKA" required />
@@ -180,13 +197,41 @@ onMounted(muatPanitia)
                 <input v-model="emailBaru" type="email" class="form-control" placeholder="panitia@svevent.test" required />
               </div>
               <div class="mb-3">
-                <label class="form-label fw-bold">Kata Sandi *</label>
-                <input v-model="sandiBaru" type="password" class="form-control" placeholder="Minimal 8 karakter (huruf besar, angka, simbol)" required />
+                <label for="inputSandiPanitia" class="form-label fw-bold">Kata Sandi *</label>
+                <div class="input-group">
+                  <input
+                    v-model="sandiBaru"
+                    :type="lihatSandi ? 'text' : 'password'"
+                    class="form-control border-end-0"
+                    id="inputSandiPanitia"
+                    placeholder="Contoh: SandiBaru#123"
+                    required
+                  />
+                  <button class="input-group-text bg-white border-start-0 text-muted" type="button" @click="lihatSandi = !lihatSandi">
+                    <i :class="lihatSandi ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                  </button>
+                </div>
               </div>
-              <div>
-                <label class="form-label fw-bold">Konfirmasi Kata Sandi *</label>
-                <input v-model="konfirmasiSandi" type="password" class="form-control" placeholder="Ulangi kata sandi" required />
+              <div class="mb-3">
+                <label for="inputKonfirmasiPanitia" class="form-label fw-bold">Konfirmasi Kata Sandi *</label>
+                <div class="input-group">
+                  <input
+                    v-model="konfirmasiSandi"
+                    :type="lihatKonfirmasi ? 'text' : 'password'"
+                    class="form-control border-end-0"
+                    id="inputKonfirmasiPanitia"
+                    placeholder="Konfirmasi Kata Sandi"
+                    required
+                  />
+                  <button class="input-group-text bg-white border-start-0 text-muted" type="button" @click="lihatKonfirmasi = !lihatKonfirmasi">
+                    <i :class="lihatKonfirmasi ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                  </button>
+                </div>
               </div>
+              <button type="button" class="btn-minimal d-flex align-items-center rounded-2 gap-3 py-2 px-3 border-0 w-100 text-start">
+                <i class="bi bi-info-circle fs-5 text-primary"></i>
+                <span class="text-muted small">Minimal 8 karakter, mengandung huruf kapital, angka, dan simbol</span>
+              </button>
             </div>
             <div class="modal-footer border-0">
               <button type="button" class="btn btn-light" @click="modalTambah = false" :disabled="tambahProses">Batal</button>
@@ -231,4 +276,10 @@ onMounted(muatPanitia)
 <style scoped>
 .text-navy { color: #00236F; }
 .btn-navy { background-color: #00236F; }
+
+/* Sembunyikan ikon mata bawaan Edge/Chrome agar tidak dobel */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
 </style>
