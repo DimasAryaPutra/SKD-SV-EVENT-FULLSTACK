@@ -56,6 +56,13 @@ function terisiCount(item) {
   return Math.max(0, total - sisa)
 }
 
+function warnaKuota(terisi, kapasitas) {
+  const persen = hitungPersen(terisi, kapasitas)
+  if (persen >= 80) return 'bg-danger'
+  if (persen >= 50) return 'bg-warning'
+  return 'bg-success'
+}
+
 function bukaModalHapus(event) {
   eventHapus.value = event
   setujuHapus.value = false
@@ -182,8 +189,12 @@ onMounted(muatEventPanitia)
                     <span class="text-muted">Kapasitas Kursi</span>
                     <span class="fw-bold text-navy">{{ terisiCount(item) }} / {{ item.quota_total ?? 0 }} ({{ hitungPersen(terisiCount(item), item.quota_total ?? 0) }}%)</span>
                   </div>
-                  <div class="progress" style="height: 8px;">
-                    <div class="progress-bar bg-success" :style="{ width: hitungPersen(terisiCount(item), item.quota_total ?? 0) + '%' }"></div>
+                  <div class="progress rounded-pill">
+                    <div
+                      class="progress-bar rounded-pill"
+                      :class="warnaKuota(terisiCount(item), item.quota_total ?? 0)"
+                      :style="{ width: hitungPersen(terisiCount(item), item.quota_total ?? 0) + '%' }"
+                    ></div>
                   </div>
                 </div>
               </div>
@@ -249,5 +260,10 @@ onMounted(muatEventPanitia)
 .banner-box {
   height: 140px;
   background: linear-gradient(120deg, #041a4d 0%, #1746a2 100%);
+}
+.progress {
+  height: 8px;
+  background-color: #CBD5E1;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
 }
 </style>
