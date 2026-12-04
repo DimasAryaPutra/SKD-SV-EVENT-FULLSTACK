@@ -202,29 +202,33 @@ onMounted(muatProdi)
                             <div class="row g-3 mb-4">
                                 <div class="col-md-6">
                                     <label class="form-label small text-muted mb-1">Nama Lengkap</label>
-                                    <input :value="authState.user?.name || ''" type="text" class="form-control bg-card border-0 py-2" disabled />
+                                    <input :value="authState.user?.name || ''" type="text" class="form-control bg-card border-0 py-2 text-muted" disabled />
                                 </div>
                                 <div v-if="kategoriAktif === 'UMUM'" class="col-md-6">
                                     <label class="form-label small text-muted mb-1">Nomor WhatsApp / HP</label>
-                                    <input :value="authState.user?.phone || '-'" type="tel" class="form-control bg-card border-0 py-2" disabled />
+                                    <input :value="authState.user?.phone || '-'" type="tel" class="form-control bg-card border-0 py-2 text-muted" disabled />
                                 </div>
                                 <template v-else>
                                     <div class="col-md-6">
                                         <label class="form-label small text-muted mb-1">Email</label>
-                                        <input :value="authState.user?.email || ''" type="email" class="form-control bg-card border-0 py-2" disabled />
+                                        <input :value="authState.user?.email || ''" type="email" class="form-control bg-card border-0 py-2 text-muted" disabled />
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label small text-muted mb-1">Program Studi *</label>
+                                        <label class="form-label small fw-semibold text-dark mb-1">
+                                            Program Studi <span class="text-danger">*</span>
+                                        </label>
                                         <div class="position-relative">
                                             <input
                                               v-model="prodiSearch"
                                               @input="prodiIdTerpilih = null"
                                               @focus="fokusProdi = true"
                                               @blur="fokusProdi = false"
-                                              class="form-control kotak-select bg-card border-0 py-2"
+                                              class="form-control kotak-select py-2 pe-4"
+                                              :class="prodiIdTerpilih ? 'input-terisi' : 'input-wajib'"
                                               placeholder="Pilih Program Studi"
                                               required
                                             />
+                                            <i class="bi bi-chevron-down position-absolute top-50 end-0 translate-middle-y me-3 text-muted small pe-none"></i>
                                             <ul v-if="fokusProdi && listProdiTersaring.length" @mousedown.prevent class="list-group daftar-pilihan shadow-sm mt-1">
                                                 <li v-for="prodi in listProdiTersaring" :key="prodi.id" @click="pilihProdi(prodi)" class="list-group-item list-group-item-action small">
                                                     {{ prodi.name }}
@@ -233,8 +237,17 @@ onMounted(muatProdi)
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label small text-muted mb-1">Nomor Induk Mahasiswa (NIM) *</label>
-                                        <input v-model="nim" type="text" class="form-control bg-card border-0 py-2" placeholder="Contoh: V3425046" required />
+                                        <label class="form-label small fw-semibold text-dark mb-1">
+                                            Nomor Induk Mahasiswa (NIM) <span class="text-danger">*</span>
+                                        </label>
+                                        <input
+                                          v-model="nim"
+                                          type="text"
+                                          class="form-control py-2"
+                                          :class="nim.trim() ? 'input-terisi' : 'input-wajib'"
+                                          placeholder="Contoh: V3425046"
+                                          required
+                                        />
                                     </div>
                                 </template>
                             </div>
@@ -244,7 +257,7 @@ onMounted(muatProdi)
                                     <span class="fw-bold text-biru">Catatan Ketentuan Tiket</span>
                                 </div>
                                 <p class="text-muted mb-1 small">
-                                    Satu akun dan satu NIM hanya dapat memiliki maksimal satu tiket aktif per event. ID tiket nomor urut akan diterbitkan otomatis setelah konfirmasi.
+                                    Satu akun hanya dapat memiliki maksimal satu tiket aktif per event. ID tiket nomor urut akan diterbitkan otomatis setelah konfirmasi.
                                 </p>
                             </div>
                         </div>
@@ -352,5 +365,11 @@ onMounted(muatProdi)
         width: 100px;
         height: 45px;
         background-color: #EFF4FF;
+    }
+    .kotak-select {
+    cursor: pointer;
+    }
+    .kotak-select:focus {
+        cursor: text;
     }
 </style>
