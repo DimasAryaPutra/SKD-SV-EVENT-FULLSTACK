@@ -164,7 +164,14 @@ onMounted(() => {
       <div class="card border-0 shadow-sm rounded-4 p-3 mb-4">
         <div class="row g-2">
           <div class="col-md-4">
-            <input v-model="kataKunci" type="search" class="form-control" placeholder="Cari nama, NIM, email, atau ID tiket (#1)..." />
+            <input
+              v-model="kataKunci"
+              @input="kataKunci = $event.target.value.replace(/[^0-9#]/g, '')"
+              type="search"
+              inputmode="numeric"
+              class="form-control"
+              placeholder="Cari ID Tiket (contoh: 1 atau #1)..."
+            />
           </div>
           <div class="col-md-3">
             <select v-model="filterSesi" class="form-select">
