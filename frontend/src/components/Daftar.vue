@@ -79,9 +79,11 @@ async function buatAkun() {
                 <span>Kembali ke Beranda</span>
             </RouterLink>
             <div class="row g-0 rounded-4 overflow-hidden shadow-sm">
-                <div class="col-lg-5 text-white p-4 p-lg-5">
+                <div class="col-lg-5 text-white p-4 p-lg-5 order-2 order-lg-1">
                     <div class="d-flex align-items-center gap-3">
-                        <RouterLink to="/" class="btn btn-light btn-lg fw-bold text-decoration-none">SV</RouterLink>
+                        <RouterLink to="/" class="bg-white rounded-3 p-1 d-inline-flex align-items-center justify-content-center" style="width: 46px; height: 46px;">
+                            <img src="../assets/logoawal.png" alt="Logo" class="img-fluid" style="max-height: 34px;" />
+                        </RouterLink>
                         <div>
                             <h5 class="fw-bold mb-0 lh-1 text-white">SV Event</h5>
                             <span class="small text-white-50 lh-1 mt-1">SEKOLAH VOKASI UNS</span>
@@ -93,31 +95,25 @@ async function buatAkun() {
                     <img src="../assets/fotologin.jpg" alt="Logo" class="img-fluid w-100 rounded-4" />
                     <h2 class="fw-bold text-white my-4">Satu Akun untuk Semua Agenda Sekolah Vokasi UNS</h2>
                     <div class="d-flex align-items-start gap-3">
-                        <div class="d-flex">
-                            <i class="bi bi-person-vcard text-warning fs-5"></i>
-                        </div>
+                        <div class="d-flex"><i class="bi bi-person-vcard text-warning fs-5"></i></div>
                         <div>
                             <h5 class="fw-semibold">E-Pass Instan</h5>
                             <p class="text-white-50">Tiket otomatis tercatat pada profil aktif dan siap digunakan saat presensi.</p>
                         </div>
                     </div>
                     <div class="d-flex align-items-start gap-3 mb-4">
-                        <div class="d-flex">
-                            <i class="bi bi-person-fill-check text-warning fs-5"></i>
-                        </div>
+                        <div class="d-flex"><i class="bi bi-person-fill-check text-warning fs-5"></i></div>
                         <div>
                             <h5 class="fw-semibold">Presensi Terpadu</h5>
                             <p class="text-white-50">Konfirmasi kehadiran real-time langsung ke meja operator seminar.</p>
                         </div>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div class="d-flex align-items-center gap-2 small">
-                            <i class="bi bi-c-circle text-white-50 fs-5"></i>
-                            <p class="mb-0">2026 SV UNS</p>
-                        </div>
+                    <div class="d-flex align-items-center gap-2 small">
+                        <i class="bi bi-c-circle text-white-50 fs-5"></i>
+                        <p class="mb-0">2026 SV UNS</p>
                     </div>
                 </div>
-                <div class="col-lg-7 bg-white p-4 p-lg-5">
+                <div class="col-lg-7 bg-white p-4 p-lg-5 order-1 order-lg-2">
                     <h2 class="fw-bold">Registrasi Akun</h2>
                     <p class="lh-1">Lengkapi identitas untuk reservasi tiket kegiatan SV.</p>
 
@@ -146,18 +142,7 @@ async function buatAkun() {
                             </div>
                             <div class="mb-3 w-100">
                                 <label for="daftarHp" class="form-label fw-bold">Nomor WhatsApp / Hp</label>
-                                <input
-                                    type="tel"
-                                    inputmode="numeric"
-                                    pattern="[0-9]*"
-                                    maxlength="15"
-                                    v-model="noHp"
-                                    @input="noHp = $event.target.value.replace(/\D/g, '')"
-                                    :class="{'is-invalid': pernahSubmit && (!noHp.trim() || noHp.trim().length < 9)}"
-                                    class="form-control"
-                                    id="daftarHp"
-                                    placeholder="081234567890"
-                                />
+                                <input type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="15" v-model="noHp" @input="noHp = $event.target.value.replace(/\D/g, '')" :class="{'is-invalid': pernahSubmit && (!noHp.trim() || noHp.trim().length < 9)}" class="form-control" id="daftarHp" placeholder="081234567890" />
                                 <small v-if="pernahSubmit && !noHp.trim()" class="text-danger d-block mt-1">
                                     <i class="bi bi-exclamation-circle me-1"></i>Nomor telepon wajib diisi
                                 </small>
@@ -207,9 +192,9 @@ async function buatAkun() {
                             <span class="text fw-bold">{{ sedangDaftar ? 'Mendaftarkan...' : 'Buat Akun Sekarang' }}</span>
                         </button>
                     </form>
-                    <div class="d-flex align-items-center justify-content-center flex-wrap fw-semibold">
+                    <div class="d-flex align-items-center justify-content-center flex-wrap gap-1 fw-semibold">
                         <p class="mb-0">Sudah punya akun?</p>
-                        <RouterLink to="/masuk" class="btn btn-link fw-bold">Masuk di sini</RouterLink>
+                        <RouterLink to="/masuk" class="btn btn-link p-0 fw-bold">Masuk di sini</RouterLink>
                     </div>
                 </div>
             </div>
@@ -222,9 +207,6 @@ async function buatAkun() {
         background:
         radial-gradient(circle at 90% 15%, rgba(254, 166, 25, 0.24) 0%, rgba(254, 166, 25, 0) 48%),
         linear-gradient(#133478 100%);
-    }
-    .btn-light {
-        background-color: white;
     }
     .btn-badge {
         background-color: #122c6c !important;
