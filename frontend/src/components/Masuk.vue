@@ -58,11 +58,11 @@ async function masukAkun() {
 </script>
 
 <template>
-    <div class="bg-light py-5 min-vh-100">
-        <div class="toast show position-fixed top-0 end-0 m-5 border-0 shadow rounded-4 bg-white p-4" v-if="notifRegistrasi" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="bg-light py-4 py-lg-5 min-vh-100">
+        <div class="toast show position-fixed top-0 end-0 m-3 m-lg-5 border-0 shadow rounded-4 bg-white p-4" v-if="notifRegistrasi" role="alert" aria-live="assertive" aria-atomic="true">
             <div class="d-flex align-items-stretch gap-2">
                 <div class="bg-warning rounded-pill flex-shrink-0" style="width: 4px;"></div>
-                <i class=" bi bi-check-circle-fill text-warning fs-5"></i>
+                <i class="bi bi-check-circle-fill text-warning fs-5"></i>
                 <div class="flex-grow-1">
                     <div class="d-flex justify-content-between align-items-start gap-2">
                         <span class="awal fw-bold">Registrasi Berhasil!</span>
@@ -75,53 +75,49 @@ async function masukAkun() {
             </div>
         </div>
         <div class="container">
-            <RouterLink to="/" class="btn btn-md d-inline-flex align-items-center gap-2 mb-4 rounded-3 fw-bold">
+            <RouterLink to="/" class="btn btn-md d-inline-flex align-items-center gap-2 mb-3 mb-lg-4 rounded-3 fw-bold">
                 <i class="bi bi-arrow-left"></i>
                 <span>Kembali ke Beranda</span>
             </RouterLink>
             <div class="row g-0 rounded-4 overflow-hidden shadow-sm">
                 <div class="col-lg-5 text-white p-4 p-lg-5">
                     <div class="d-flex align-items-center gap-3">
-                        <RouterLink to="/" class="btn btn-light btn-lg fw-bold text-decoration-none">SV</RouterLink>
+                        <RouterLink to="/" class="bg-white rounded-3 p-1 d-inline-flex align-items-center justify-content-center" style="width: 46px; height: 46px;">
+                            <img src="../assets/logoawal.png" alt="Logo" class="img-fluid" style="max-height: 34px;" />
+                        </RouterLink>
                         <div>
                             <h5 class="fw-bold mb-0 lh-1 text-white">SV Event</h5>
                             <span class="small text-white-50 lh-1 mt-1">SEKOLAH VOKASI UNS</span>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-badge my-3">
+                    <button type="button" class="btn btn-badge my-3 d-none d-lg-inline-block">
                         <p class="mb-0 fw-semibold text-white-50">Portal Autentifikasi Terpadu</p>
                     </button>
-                    <img src="../assets/fotologin.jpg" alt="Logo" class="img-fluid w-100 rounded-4" />
-                    <h2 class="fw-bold text-white my-4">Satu Akun untuk Semua Agenda Sekolah Vokasi UNS</h2>
-                    <div class="d-flex align-items-start gap-3">
-                        <div class="d-flex">
-                            <i class="bi bi-person-vcard text-warning fs-5"></i>
-                        </div>
+                    <img src="../assets/fotologin.jpg" alt="Logo" class="img-fluid w-100 rounded-4 d-none d-lg-block" />
+                    <h2 class="fw-bold text-white mt-3 mb-0 my-lg-4 fs-5 fs-lg-2">Satu Akun untuk Semua Agenda Sekolah Vokasi UNS</h2>
+                    <div class="d-none d-lg-flex align-items-start gap-3">
+                        <div class="d-flex"><i class="bi bi-person-vcard text-warning fs-5"></i></div>
                         <div>
                             <h5 class="fw-semibold">E-Pass Instan</h5>
                             <p class="text-white-50">Tiket otomatis tercatat pada profil aktif dan siap digunakan saat presensi.</p>
                         </div>
                     </div>
-                    <div class="d-flex align-items-start gap-3 mb-4">
-                        <div class="d-flex">
-                            <i class="bi bi-person-fill-check text-warning fs-5"></i>
-                        </div>
+                    <div class="d-none d-lg-flex align-items-start gap-3 mb-4">
+                        <div class="d-flex"><i class="bi bi-person-fill-check text-warning fs-5"></i></div>
                         <div>
                             <h5 class="fw-semibold">Presensi Terpadu</h5>
                             <p class="text-white-50">Konfirmasi kehadiran real-time langsung ke meja operator seminar.</p>
                         </div>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div class="d-flex align-items-center gap-2 small">
-                            <i class="bi bi-c-circle text-white-50 fs-5"></i>
-                            <p class="mb-0">2026 SV UNS</p>
-                        </div>
+                    <div class="d-none d-lg-flex align-items-center gap-2 small">
+                        <i class="bi bi-c-circle text-white-50 fs-5"></i>
+                        <p class="mb-0">2026 SV UNS</p>
                     </div>
                 </div>
                 <div class="col-lg-7 bg-white p-4 p-lg-5 d-flex align-items-center justify-content-center">
                     <div class="w-100">
                         <h2 class="fw-bold">Selamat Datang Kembali</h2>
-                        <p class="text-muted mb-4">Silahkan masuk menggunakan email dan kata sandi Anda.</p>
+                        <p class="lh-base text-muted mb-4">Silahkan masuk menggunakan email dan kata sandi Anda.</p>
                         <div v-if="loginGagal" class="bg-danger-subtle rounded-3 my-3 p-3 d-flex justify-content-between align-items-start gap-2">
                             <div class="d-flex align-items-start gap-2">
                                 <i class="bi bi-exclamation-circle fs-5 lh-1 text-danger"></i>
@@ -136,11 +132,11 @@ async function masukAkun() {
                         </div>
                         <form @submit.prevent="masukAkun" novalidate>
                             <div class="mb-3">
-                                <label for="loginEmail" class="form-label">Alamat Email</label>
+                                <label for="loginEmail" class="form-label fw-bold">Alamat Email</label>
                                 <input type="email" v-model="email" class="form-control" id="loginEmail" placeholder="name@example.com">
                             </div>
                             <div class="mb-3">
-                                <label for="loginPassword" class="form-label">Kata Sandi</label>
+                                <label for="loginPassword" class="form-label fw-bold">Kata Sandi</label>
                                 <div class="input-group">
                                     <input :type="lihatSandi ? 'text' : 'password'" v-model="kataSandi" class="form-control border-end-0" id="loginPassword" placeholder="Masukkan Kata Sandi">
                                     <button type="button" @click="lihatSandi = !lihatSandi" class="input-group-text bg-white border-start-0 text-muted">
@@ -181,9 +177,6 @@ async function masukAkun() {
         background:
         radial-gradient(circle at 90% 15%, rgba(254, 166, 25, 0.24) 0%, rgba(254, 166, 25, 0) 48%),
         linear-gradient(#133478 100%);
-    }
-    .btn-light {
-        background-color: white;
     }
     .btn-badge {
         background-color: #122c6c !important;
