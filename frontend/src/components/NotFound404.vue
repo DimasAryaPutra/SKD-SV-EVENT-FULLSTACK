@@ -15,14 +15,6 @@ const emit = defineEmits(['back-home', 'search-suggestion'])
       <p class="text-muted mb-4">
         Tautan agenda yang Anda tuju mungkin sudah kedaluwarsa, dihapus oleh panitia, atau alamat URL salah ketik.
       </p>
-      <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
-        <button type="button" @click="emit('search-suggestion')" class="btn btn-sm btn-outline-secondary rounded-pill">
-          Seminar &amp; Lokakarya Vokasi
-        </button>
-        <button type="button" @click="emit('search-suggestion')" class="btn btn-sm btn-outline-secondary rounded-pill">
-          Agenda Festival &amp; Dies Natalis
-        </button>
-      </div>
       <div>
         <button type="button" @click="emit('back-home')" class="btn btn-navy text-white fw-semibold px-4 py-2 rounded-3">
           <i class="bi bi-house-door me-1"></i> Kembali ke Beranda Event
