@@ -6,7 +6,7 @@ const userAktif = computed(() => authState.user)
 </script>
 
 <template>
-    <footer class="bg-light py-4 mt-5 border-top">
+    <footer class="bg-light py-4 mt-5 mb-5 border-top">
         <div class="container">
             <div class="row justify-content-between gy-4">
                 <div class="col-lg-5">
