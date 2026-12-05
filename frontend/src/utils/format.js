@@ -1,10 +1,22 @@
 export function resolvePosterUrl(posterUrl) {
   if (!posterUrl) return ''
+
+  const rawApiBase =
+    import.meta.env.VITE_API_BASE_URL ||
+    import.meta.env.VITE_API_URL ||
+    ''
+  const backendOrigin = rawApiBase.replace(/\/api\/?$/, '')
+
   try {
     const parsed = new URL(posterUrl, window.location.origin)
-    if (parsed.pathname.startsWith('/storage/')) {
-      return parsed.pathname
+    
+    const isRelative = !/^https?:\/\//i.test(posterUrl)
+    const isLocalhost = ['localhost', '127.0.0.1'].includes(parsed.hostname)
+
+    if ((isRelative || isLocalhost) && backendOrigin) {
+      return `${backendOrigin}${parsed.pathname}${parsed.search}`
     }
+
     return posterUrl
   } catch {
     return posterUrl
