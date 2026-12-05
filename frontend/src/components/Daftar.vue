@@ -115,10 +115,6 @@ async function buatAkun() {
                             <i class="bi bi-c-circle text-white-50 fs-5"></i>
                             <p class="mb-0">2026 SV UNS</p>
                         </div>
-                        <div class="d-flex align-items-center gap-2 small">
-                            <i class="bi bi-record-fill text-success fs-7"></i>
-                            <p class="fw-semibold mb-0">Server Kampus Siap</p>
-                        </div>
                     </div>
                 </div>
                 <div class="col-lg-7 bg-white p-4 p-lg-5">
