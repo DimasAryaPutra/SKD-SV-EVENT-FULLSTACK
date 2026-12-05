@@ -194,7 +194,7 @@ onMounted(muatPanitia)
               </div>
               <div class="mb-3">
                 <label class="form-label fw-bold">Email Resmi *</label>
-                <input v-model="emailBaru" type="email" class="form-control" placeholder="panitia@svevent.test" required />
+                <input v-model="emailBaru" type="email" class="form-control" placeholder="panitia@gmail.com" required />
               </div>
               <div class="mb-3">
                 <label for="inputSandiPanitia" class="form-label fw-bold">Kata Sandi *</label>
