@@ -59,11 +59,6 @@ const userAktif = computed(() => authState.user)
                     </ul>
                 </div>
             </div>
-
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-center text-md-start border-top pt-4 mt-4 text-muted small gap-2">
-                <span>&copy; 2026 Sekolah Vokasi Universitas Sebelas Maret. Hak Cipta Dilindungi.</span>
-                <span>BEM Sekolah Vokasi UNS</span>
-            </div>
         </div>
     </footer>
 </template>
