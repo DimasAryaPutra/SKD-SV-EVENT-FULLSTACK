@@ -253,7 +253,7 @@ onMounted(() => {
                 </button>
             </div>
 
-            <div v-else class="row row-cols-2 row-cols-md-2 row-cols-lg-3 g-2 g-sm-4 mb-5">
+            <div v-else class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">
                 <div class="col" v-for="event in agendaMendatang" :key="event.id">
                     <div class="card h-100 border rounded-4 shadow-sm overflow-hidden">
                         <div class="position-relative">
@@ -332,7 +332,7 @@ onMounted(() => {
             <div v-if="!loading && riwayatAgenda.length === 0" class="text-center bg-white rounded-4 p-4 border text-muted small">
                 Belum ada riwayat event yang ditutup.
             </div>
-            <div v-else class="row row-cols-2 row-cols-md-2 row-cols-lg-3 g-2 g-sm-4 mb-5">
+            <div v-else class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">
                 <div class="col" v-for="event in riwayatAgenda" :key="event.id">
                     <div class="card kartu-riwayat h-100 border rounded-4 shadow-sm overflow-hidden">
                         <div class="position-relative">
@@ -479,31 +479,7 @@ onMounted(() => {
     }
   @media (max-width: 575.98px) {
     .foto-event {
-        height: 145px;
+        height: 175px;
     }
-    .judul-event {
-        font-size: 0.92rem;
-        line-height: 1.3;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-    .info-event {
-        font-size: 0.75rem;
-    }
-    .badge-status,
-    .badge-mhs,
-    .badge-umum {
-        font-size: 0.68rem;
-        height: auto;
-    }
-    .btn-tersedia {
-        padding: 6px 8px;
-    }
-    .btn-detail {
-        height: 34px;
-        font-size: 0.82rem;
-    }
-}
+  }
 </style>
