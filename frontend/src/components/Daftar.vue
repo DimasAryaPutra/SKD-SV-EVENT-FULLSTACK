@@ -72,14 +72,14 @@ async function buatAkun() {
 </script>
 
 <template>
-    <div class="bg-light py-5 min-vh-100">
+    <div class="bg-light py-4 py-lg-5 min-vh-100">
         <div class="container">
-            <RouterLink to="/" class="btn btn-md d-inline-flex align-items-center gap-2 mb-4 rounded-3 fw-bold">
+            <RouterLink to="/" class="btn btn-md d-inline-flex align-items-center gap-2 mb-3 mb-lg-4 rounded-3 fw-bold">
                 <i class="bi bi-arrow-left"></i>
                 <span>Kembali ke Beranda</span>
             </RouterLink>
             <div class="row g-0 rounded-4 overflow-hidden shadow-sm">
-                <div class="col-lg-5 text-white p-4 p-lg-5 order-2 order-lg-1">
+                <div class="col-lg-5 text-white p-4 p-lg-5">
                     <div class="d-flex align-items-center gap-3">
                         <RouterLink to="/" class="bg-white rounded-3 p-1 d-inline-flex align-items-center justify-content-center" style="width: 46px; height: 46px;">
                             <img src="../assets/logoawal.png" alt="Logo" class="img-fluid" style="max-height: 34px;" />
@@ -89,31 +89,31 @@ async function buatAkun() {
                             <span class="small text-white-50 lh-1 mt-1">SEKOLAH VOKASI UNS</span>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-badge my-3">
+                    <button type="button" class="btn btn-badge my-3 d-none d-lg-inline-block">
                         <p class="mb-0 fw-semibold text-white-50">Portal Autentifikasi Terpadu</p>
                     </button>
-                    <img src="../assets/fotologin.jpg" alt="Logo" class="img-fluid w-100 rounded-4" />
-                    <h2 class="fw-bold text-white my-4">Satu Akun untuk Semua Agenda Sekolah Vokasi UNS</h2>
-                    <div class="d-flex align-items-start gap-3">
+                    <img src="../assets/fotologin.jpg" alt="Logo" class="img-fluid w-100 rounded-4 d-none d-lg-block" />
+                    <h2 class="fw-bold text-white mt-3 mb-0 my-lg-4 fs-5 fs-lg-2">Satu Akun untuk Semua Agenda Sekolah Vokasi UNS</h2>
+                    <div class="d-none d-lg-flex align-items-start gap-3">
                         <div class="d-flex"><i class="bi bi-person-vcard text-warning fs-5"></i></div>
                         <div>
                             <h5 class="fw-semibold">E-Pass Instan</h5>
                             <p class="text-white-50">Tiket otomatis tercatat pada profil aktif dan siap digunakan saat presensi.</p>
                         </div>
                     </div>
-                    <div class="d-flex align-items-start gap-3 mb-4">
+                    <div class="d-none d-lg-flex align-items-start gap-3 mb-4">
                         <div class="d-flex"><i class="bi bi-person-fill-check text-warning fs-5"></i></div>
                         <div>
                             <h5 class="fw-semibold">Presensi Terpadu</h5>
                             <p class="text-white-50">Konfirmasi kehadiran real-time langsung ke meja operator seminar.</p>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center gap-2 small">
+                    <div class="d-none d-lg-flex align-items-center gap-2 small">
                         <i class="bi bi-c-circle text-white-50 fs-5"></i>
                         <p class="mb-0">2026 SV UNS</p>
                     </div>
                 </div>
-                <div class="col-lg-7 bg-white p-4 p-lg-5 order-1 order-lg-2">
+                <div class="col-lg-7 bg-white p-4 p-lg-5">
                     <h2 class="fw-bold">Registrasi Akun</h2>
                     <p class="lh-1">Lengkapi identitas untuk reservasi tiket kegiatan SV.</p>
 
