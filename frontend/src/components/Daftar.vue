@@ -115,7 +115,7 @@ async function buatAkun() {
                 </div>
                 <div class="col-lg-7 bg-white p-4 p-lg-5">
                     <h2 class="fw-bold">Registrasi Akun</h2>
-                    <p class="lh-1">Lengkapi identitas untuk reservasi tiket kegiatan SV.</p>
+                    <p class="lh-base text-muted mb-4">Lengkapi identitas untuk reservasi tiket kegiatan SV.</p>
 
                     <div v-if="errorServer" class="alert alert-danger rounded-3 py-2 small">
                         <i class="bi bi-exclamation-circle me-1"></i>{{ errorServer }}
