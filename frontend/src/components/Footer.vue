@@ -6,9 +6,9 @@ const userAktif = computed(() => authState.user)
 </script>
 
 <template>
-    <footer class="bg-light py-4 mt-5 mb-5 border-top">
+    <footer class="bg-light py-4 mt-5 border-top">
         <div class="container">
-            <div class="row justify-content-between gy-4">
+            <div class="row justify-content-between mb-5 gy-4">
                 <div class="col-lg-5">
                     <h5 class="fw-bold">SV Event</h5>
                     <p class="text-muted small mb-2">
