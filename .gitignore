@@ -5,3 +5,11 @@
 .DS_Store
 node_modules/
 backend/database/*.sqlite
+
+node_modules/
+.env
+.env.local
+.env*.local
+.vercel
+dist/
+.DS_Store
