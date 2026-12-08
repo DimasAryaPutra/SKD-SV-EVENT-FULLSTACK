@@ -9,6 +9,7 @@ use App\Models\Event;
 use App\Models\Registration;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Kelola Event Kampus (SuperAdmin / BEM SV): hanya melihat dan menghapus.
@@ -43,6 +44,7 @@ class AdminEventController extends Controller
                 'ditutup' => Event::where('status', 'ditutup')->count(),
             ],
         ]);
+        
     }
 
     /**
@@ -59,5 +61,19 @@ class AdminEventController extends Controller
         $event->delete();
 
         return $this->ok(null);
+    }
+
+    public function downloadDocument(Request $request, Event $event)
+    {
+        $user = $request->user();
+        if ($user->role !== 'super_admin' && $event->user_id !== $user->id) {
+            return response()->json(['message' => 'Anda tidak berhak mengakses dokumen ini.'], 403);
+        }
+
+        if (!$event->document_path || !Storage::disk('local')->exists($event->document_path)) {
+            return response()->json(['message' => 'Dokumen tidak ditemukan.'], 404);
+        }
+
+        return Storage::disk('local')->response($event->document_path);
     }
 }
