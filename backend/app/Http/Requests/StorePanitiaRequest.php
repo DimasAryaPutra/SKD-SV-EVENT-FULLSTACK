@@ -18,6 +18,20 @@ class StorePanitiaRequest extends FormRequest
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:150', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'regex:/[A-Z]/', 'regex:/[0-9]/', 'regex:/[^A-Za-z0-9]/', 'confirmed'],
+            'poster' => [
+                'nullable',
+                'file',
+                'max:2048', // Maksimal 2 MB
+                'mimes:jpg,jpeg,png,webp',
+                'mimetypes:image/jpeg,image/png,image/webp',
+            ],
+            'proposal_doc' => [
+                'nullable',
+                'file',
+                'max:5120', // Maksimal 5 MB
+                'mimes:pdf',
+                'mimetypes:application/pdf',
+            ],
         ];
     }
 
